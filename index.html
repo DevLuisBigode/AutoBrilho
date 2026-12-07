@@ -49,6 +49,8 @@
     font-family:var(--font-body);font-size:16px;line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
+  html,body{overflow-x:clip}
+  @supports not (overflow:clip){html,body{overflow-x:hidden}}
   img{max-width:100%;display:block}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
@@ -297,9 +299,13 @@
   /* ---------- Contato ---------- */
   .contact{background:var(--bg-2);border-top:1px solid var(--line)}
   .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start}
+  .contact-grid>*{min-width:0}
   @media (max-width:920px){.contact-grid{grid-template-columns:1fr}}
   .contact-info{display:grid;gap:14px}
   .info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;display:flex;gap:15px}
+  .info-card>*{min-width:0}
+  .info-card p{overflow-wrap:anywhere}
+  .info-card a{overflow-wrap:anywhere;word-break:break-word}
   .info-card .diff-icon{width:44px;height:44px}
   .info-card h3{font-family:var(--font-display);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1px 0 5px}
   .info-card p{margin:0;font-weight:600;font-size:1rem}
@@ -312,7 +318,7 @@
   .field{margin-bottom:16px}
   .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px}
   .field input,.field select,.field textarea{
-    width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:11px;
+    width:100%;max-width:100%;min-width:0;background:var(--bg);border:1px solid var(--line-strong);border-radius:11px;
     color:var(--text);font-family:var(--font-body);font-size:1rem;padding:13px 15px;min-height:50px;
   }
   .field textarea{min-height:96px;resize:vertical}
